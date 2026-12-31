@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية إلى بنين</title>
+<meta name="claude:search" content="صفحة هدية رأس السنة باسم بنين. عدّ تنازلي لمنتصف الليل، ألعاب نارية، ظرف يفتح عن رسالة، جوائز بميداليات ذهبية، ومقارنة بأعمدة أفقية بين قبل وبعد، وسؤال رومانسي في الآخر. بتصميم عنابي وذهبي على شكل بطاقة هدية رقمية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0a16;--bg2:#12040a;--ink:#f6e9ec;--dim:#b99aa2;--gold:#e3bd6c;--gold2:#c9993a;--paper:#f8f1e4;--wine:#7a1530;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a16;--bg2:#12040a;--ink:#f6e9ec}}
+:root[data-theme="dark"]{--bg:#2a0a16;--bg2:#12040a;--ink:#f6e9ec}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,var(--bg),var(--bg2) 75%) fixed;color:var(--ink);font-family:'Amiri',serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.stage{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 22px}
+.stage.on{display:flex;animation:in 1s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.en{font-family:'Cormorant Garamond',serif}
+.small{color:var(--dim);font-size:15px}
+/* countdown */
+.year{font-family:'Cormorant Garamond',serif;font-size:76px;letter-spacing:6px;color:var(--gold);font-weight:500}
+h1,h2{font-weight:700}
+h1{font-size:34px;margin:6px 0 22px}
+.cd{display:flex;direction:ltr;gap:10px;margin:8px 0 18px}
+.cd div{width:62px;padding:12px 0 8px;border:1px solid rgba(227,189,108,.35);border-radius:6px;background:rgba(0,0,0,.25)}
+.cd b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;color:var(--gold)}
+.cd span{font-size:13px;color:var(--dim)}
+.skip{margin-top:30px;background:none;border:0;color:var(--dim);font:inherit;font-size:13px;opacity:.55;text-decoration:underline;cursor:pointer}
+/* new year */
+.hny{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;line-height:1.1}
+.name{font-size:30px;color:var(--gold);margin-top:10px}
+/* envelope */
+.env{position:relative;width:250px;height:170px;margin:26px auto 18px;background:var(--wine);border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);cursor:pointer;border:0;color:inherit}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,rgba(0,0,0,.18) 50%) , linear-gradient(to bottom left,transparent 49.5%,rgba(0,0,0,.18) 50%);border-radius:6px}
+.seal{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d48f,var(--gold2));display:grid;place-items:center;font-size:26px;color:#6b4710;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.letter{width:min(340px,100%);background:var(--paper);color:#4a1424;border-radius:4px;padding:30px 24px;text-align:right;box-shadow:0 20px 50px rgba(0,0,0,.55);display:none;line-height:2;font-size:20px;position:relative}
+.letter.on{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.letter h3{font-size:26px;margin-bottom:6px}
+.letter .sig{margin-top:12px;color:#8a5a66;font-size:18px}
+.next{margin-top:26px;padding:13px 34px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;font-size:20px;cursor:pointer}
+.next:active{background:rgba(227,189,108,.15)}
+/* memories */
+.mem{justify-content:flex-start;padding:60px 0 40px}
+.mem h2{font-size:34px;margin-bottom:6px}
+.rail{display:flex;direction:ltr;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:34px 12vw 30px;-webkit-overflow-scrolling:touch}
+.pol{flex:0 0 76vw;max-width:290px;scroll-snap-align:center;background:#fbf7ee;padding:12px 12px 14px;border-radius:3px;box-shadow:0 14px 32px rgba(0,0,0,.55);color:#5a1a2c;position:relative}
+.pol:nth-child(odd){transform:rotate(-1.6deg)}.pol:nth-child(even){transform:rotate(1.4deg)}
+.pol:before{content:"";position:absolute;top:-14px;left:50%;width:10px;height:22px;margin-left:-5px;background:var(--gold2);border-radius:2px}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,#6e1e36,#3a0f1d);display:grid;place-items:center;color:#e9c7cf;font-size:15px;cursor:pointer;overflow:hidden;text-align:center;line-height:1.7}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{font-family:'Cormorant Garamond',serif;font-size:22px;margin-top:10px}
+/* ask */
+.q{font-size:36px;margin:12px 0 28px}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:60px}
+.yes{padding:14px 44px;border-radius:999px;border:0;font:inherit;font-weight:700;font-size:24px;color:#4a2f06;background:linear-gradient(#f2d48f,var(--gold2));box-shadow:0 8px 26px rgba(227,189,108,.35);cursor:pointer}
+.no{padding:10px 24px;border-radius:999px;border:1px dashed var(--dim);background:none;color:var(--dim);font:inherit;font-size:18px;cursor:pointer;transition:transform .25s}
+.fin{font-size:30px;line-height:1.9}
+.fin .en{font-size:46px;display:block;margin:8px 0;color:var(--gold)}
+.aw{flex:0 0 76vw;max-width:290px;scroll-snap-align:center;background:var(--paper);color:#4a1424;border-radius:4px;padding:28px 20px 26px;box-shadow:0 14px 32px rgba(0,0,0,.55);outline:1px solid rgba(201,153,58,.75);outline-offset:-9px;text-align:center}
+.medal{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2d48f,var(--gold2));display:grid;place-items:center;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:scale(.4);opacity:0;transition:transform .6s cubic-bezier(.2,1.6,.4,1),opacity .4s}
+.aw.on .medal{transform:none;opacity:1}
+.aw h3{font-size:25px;margin:4px 0 8px;line-height:1.5}
+.aw p{font-size:18px;line-height:1.9}
+.aw.big{background:#fff3d1;flex-basis:82vw;max-width:310px;outline-color:var(--gold2)}
+.aw.big .medal{width:78px;height:78px;font-size:36px}
+@media (prefers-reduced-motion:reduce){.medal{transition:none}}
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:5;background:rgba(0,0,0,.4);color:var(--gold);border:1px solid rgba(227,189,108,.45);border-radius:999px;padding:6px 16px;font:inherit;font-size:15px;cursor:pointer}
+.cmp{padding:0}
+.split{display:flex;width:100%;min-height:100vh;min-height:100dvh;position:relative}
+.split:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,var(--gold),transparent)}
+.half{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6px 100px}
+.half.b{background:rgba(18,20,32,.6)}
+.half.a{background:rgba(122,21,48,.28)}
+.half h2{font-size:32px}
+.cols{display:flex;flex-direction:column;gap:15px;margin-top:22px;width:100%;max-width:340px;padding:0 10px}
+.col{width:100%}
+.col i{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold)}
+.track{height:10px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:5px}
+.bar{height:100%;width:0;border-radius:999px;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.b .bar{background:linear-gradient(#8a93ad,#4a5068)}
+.a .bar{background:linear-gradient(#f2d48f,var(--gold2))}
+.lr{display:flex;justify-content:space-between;align-items:baseline}
+.col span{font-size:15px;color:var(--ink)}
+.cmp .next{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;z-index:3;background:rgba(18,4,10,.75)}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+html{-webkit-text-size-adjust:100%}
+.year{font-size:clamp(56px,18vw,120px)}
+.hny{font-size:clamp(40px,13vw,96px)}
+.name{font-size:clamp(26px,7vw,44px)}
+h1{font-size:clamp(28px,7vw,44px)}
+.q{font-size:clamp(30px,8vw,52px)}
+.fin{font-size:clamp(24px,6.5vw,38px)}
+.fin .en{font-size:clamp(38px,11vw,68px)}
+.cd div{width:clamp(54px,16vw,84px)}
+.cd b{font-size:clamp(26px,8vw,44px)}
+.env{width:min(250px,72vw);height:calc(min(250px,72vw)*.68)}
+.letter{font-size:clamp(18px,4.8vw,22px)}
+.rail>:first-child{margin-left:auto}.rail>:last-child{margin-right:auto}
+@media (min-width:900px){.cols{max-width:440px}.half h2{font-size:44px}.col span,.col i{font-size:19px}.track{height:12px}.letter{width:420px}}
+@media (max-width:340px){.half h2{font-size:26px}.col span{font-size:13px}.cols{padding:0 4px}.next{padding:11px 24px;font-size:18px}.yes{padding:12px 34px;font-size:21px}}
+@media (max-height:520px){.stage:not(.cmp){padding-top:56px;padding-bottom:56px}.split{min-height:640px}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.seal{animation:none}.stage.on,.letter.on{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<button class="snd" id="snd">شغّل الصوت</button>
+
+<section class="stage on" id="s1">
+  <div class="year">2027</div>
+  <div class="small en" style="letter-spacing:4px">NEW YEAR</div>
+  <h1>العدّ التنازلي</h1>
+  <div class="cd" id="cd">
+    <div><b id="d">00</b><span>يوم</span></div><div><b id="h">00</b><span>ساعة</span></div><div><b id="m">00</b><span>دقيقة</span></div><div><b id="s">00</b><span>ثانية</span></div>
+  </div>
+  <p class="small">الهدية تنفتح الساعة 12 بالليل</p>
+  <button class="skip" id="skip">تخطّي العدّ</button>
+</section>
+
+<section class="stage" id="s2">
+  <div class="hny">Happy New Year</div>
+  <div class="name">بنين</div>
+</section>
+
+<section class="stage" id="s3">
+  <h2 style="font-size:30px">إلى بنونتي</h2>
+  <button class="env" id="env" aria-label="افتح الظرف"><span class="seal">✻</span></button>
+  <p class="small" id="hint">اضغط على الظرف</p>
+  <div class="letter" id="letter">
+    <h3>بنونتي،</h3>
+    <p>هالسنة مرّت بسرعة، بس أحلى شي فيها إنّك كنت فيها.</p>
+    <p>شكراً على كل ضحكة، وكل لحظة، وكل مرة خلّيت فيها يومي أحلى.</p>
+    <p class="sig">— مني إلك</p>
+  </div>
+  <button class="next" id="n3" style="display:none">كمّل</button>
+</section>
+
+<section class="stage mem" id="s4">
+  <h2>جوائز 2027</h2>
+  <p class="small">اسحب يمين ويسار · كل جائزة إلك</p>
+  <div class="rail" id="rail"></div>
+  <p class="small">والجوائز مستمرة طول السنة</p>
+  <button class="next" id="n4">التالي</button>
+</section>
+
+<section class="stage cmp" id="sc">
+  <div class="split">
+    <div class="half b"><h2>قبلج</h2><small class="small">قبل لا أعرفج</small><div class="cols" data-k="b"></div></div>
+    <div class="half a"><h2>وياج</h2><small class="small">بعد ما عرفتج</small><div class="cols" data-k="a"></div></div>
+    <button class="next" id="nc">التالي</button>
+  </div>
+</section>
+
+<section class="stage" id="s5">
+  <div class="small en" style="letter-spacing:4px">ONE LAST THING</div>
+  <div class="q">نكمّل 2027 سوا؟</div>
+  <div class="row" id="row">
+    <button class="yes" id="yes">أكيد</button>
+    <button class="no" id="no">أفكّر</button>
+  </div>
+  <p class="small" id="sub" style="margin-top:22px">الإجابة الثانية أصعب على فكرة</p>
+</section>
+
+<section class="stage" id="s6">
+  <div class="fin">معمولة بحب
+    <span class="en">Welcome 2027</span>
+    2027 جاية.. ومستنية أعيشها وياج، بنونتي ♡</div>
+</section>
+
+<script>
+/* ===== غيّري هنا ===== */
+const TARGET = new Date(2027,0,1,0,0,0); // منتصف الليل: 1 يناير 2027
+/* ===================== */
+const $=id=>document.getElementById(id);
+const show=n=>{document.querySelectorAll('.stage').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on');window.scrollTo(0,0);if(n==='c')setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.v+'%'),350)};
+const pad=n=>String(n).padStart(2,'0');
+
+/* stars */
+const bg=$('bg'),bx=bg.getContext('2d');let stars=[];
+function sizeBg(){bg.width=innerWidth;bg.height=innerHeight;stars=Array.from({length:70},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.3+.3,p:Math.random()*6}))}
+sizeBg();addEventListener('resize',sizeBg);
+(function tw(t){bx.clearRect(0,0,bg.width,bg.height);stars.forEach(s=>{bx.globalAlpha=.25+.5*Math.abs(Math.sin(t/1400+s.p));bx.fillStyle='#f3dfb0';bx.beginPath();bx.arc(s.x,s.y,s.r,0,7);bx.fill()});requestAnimationFrame(tw)})(0);
+
+/* sound: everything is synthesized here, no audio files */
+let AC=null,master=null,nb=null,on=false,mt=null,step=0,nextT=0;
+const N=[174.61,196,220,261.63,293.66,349.23,392,440];
+const MEL=[4,-1,3,-1,2,-1,3,4,5,-1,4,-1,3,-1,-1,-1,2,-1,3,-1,4,-1,5,6,5,-1,4,-1,3,-1,2,-1];
+const BASS=[174.61,146.83,116.54,130.81];
+function initAudio(){
+  if(AC)return;
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  master=AC.createGain();master.gain.value=.9;
+  const d=AC.createDelay(),fb=AC.createGain(),w=AC.createGain();
+  d.delayTime.value=.33;fb.gain.value=.35;w.gain.value=.4;
+  master.connect(AC.destination);master.connect(d);d.connect(fb);fb.connect(d);d.connect(w);w.connect(AC.destination);
+  nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+}
+function note(f,t,d,v,type){
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  const lpf=AC.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=1400;o.connect(lpf);lpf.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05);
+}
+function sched(){
+  while(nextT<AC.currentTime+.4){
+    const i=step%32,n=MEL[i];
+    if(n>=0)note(N[n],nextT,2.4,.075,'sine');
+    if(i%8===0){note(BASS[i/8],nextT,4.6,.06,'sine');note(BASS[i/8]*1.5,nextT,4.6,.035,'sine')}
+    step++;nextT+=.62;
+  }
+}
+function noise(t,d,type,f0,f1,v){
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=nb;f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d+.05);
+}
+function pop(){
+  if(!on||!AC)return;
+  const t=AC.currentTime;
+  noise(t,.6,'lowpass',1800,180,.55);
+  for(let i=0;i<8;i++)noise(t+.12+Math.random()*.8,.04,'highpass',3000,3000,.12);
+}
+function setSound(v){
+  on=v;initAudio();
+  clearInterval(mt);
+  if(on){AC.resume();nextT=AC.currentTime+.1;mt=setInterval(sched,120)}
+  $('snd').textContent=on?'الصوت: شغّال':'شغّل الصوت';
+}
+$('snd').onclick=()=>setSound(!on);
+addEventListener('pointerdown',e=>{if(!AC&&!e.target.closest('#snd'))setSound(true)});
+
+/* particles: fireworks + hearts */
+const fx=$('fx'),fc=fx.getContext('2d');let ps=[],run=false;
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}sizeFx();addEventListener('resize',sizeFx);
+function burst(x,y,n=46,cols=['#e3bd6c','#f6e9ec','#ff8fa3','#f2d48f']){
+  pop();for(let i=0;i<n;i++){const a=Math.PI*2*i/n,v=2+Math.random()*3.5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:cols[i%cols.length]})}
+  if(!run){run=true;loop()}
+}
+function loop(){fc.clearRect(0,0,fx.width,fx.height);
+  ps=ps.filter(p=>p.l>0);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.011;fc.globalAlpha=Math.max(p.l,0);fc.fillStyle=p.c;fc.beginPath();fc.arc(p.x,p.y,2.2,0,7);fc.fill()});
+  if(ps.length)requestAnimationFrame(loop);else{run=false;fc.clearRect(0,0,fx.width,fx.height)}}
+
+/* countdown */
+let started=false;
+function tick(){
+  const ms=TARGET-Date.now();
+  if(ms<=0){go2();return}
+  const t=Math.floor(ms/1000);
+  $('d').textContent=pad(Math.floor(t/86400));$('h').textContent=pad(Math.floor(t%86400/3600));
+  $('m').textContent=pad(Math.floor(t%3600/60));$('s').textContent=pad(t%60);
+}
+const timer=setInterval(tick,1000);tick();
+$('skip').onclick=go2;
+
+function go2(){
+  if(started)return;started=true;clearInterval(timer);
+  show(2);
+  let k=0;const iv=setInterval(()=>{burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.15+Math.random()*.35));if(++k>9)clearInterval(iv)},450);
+  setTimeout(()=>show(3),5200);
+}
+
+/* envelope */
+$('env').onclick=()=>{$('env').style.display='none';$('hint').style.display='none';$('letter').classList.add('on');$('n3').style.display='block'};
+$('n3').onclick=()=>show(4);
+
+/* memories */
+const AW=[
+['جائزة أحلى ضحكة','ضحكتك تصلّح يومي كله.'],
+['جائزة الصبر الطويل','لأنك تتحملني وتبقى تبتسم.'],
+['جائزة أحسن مستمع','أحچي ساعتين وما تملّ.'],
+['جائزة يتأخر بس يستاهل','الانتظار وياك يسوى.'],
+['جائزة أحلى حضن','يشيل التعب كله.'],
+['جائزة أحسن ذوق بالهدايا','كل مرة تفاجئني.'],
+['جائزة بنونة السنة','الأحلى والأطيب والأدفى.'],
+['جائزة أحسن مفاجأة','وجودك نفسه مفاجأة حلوة.'],
+['جائزة أهدأ واحد بالأزمات','وياك أحس كل شي يتصلّح.'],
+['جائزة أكثر واحد أضحك وياه','حتى على أبسط شي.'],
+['جائزة الأمان','وياك أحس إني بخير.'],
+['الجائزة الكبرى: أحسن شخص بحياتي','ما عليها منافس، وما راح يكون.']];
+$('rail').innerHTML=AW.map((a,i)=>`<div class="aw${i==11?' big':''}"><div class="medal">✦</div><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.6});
+document.querySelectorAll('.aw').forEach(el=>io.observe(el));
+$('n4').onclick=()=>show('c');
+$('nc').onclick=()=>show(5);
+const CM=[['الطاقة',0,100],['التعب',100,0],['الضحك',10,100],['الحب',0,100],['الشطارة',0,10],['الملل',90,0],['الأمان',10,100]];
+document.querySelectorAll('.cols').forEach(c=>{const k=c.dataset.k==='b'?1:2;c.innerHTML=CM.map(m=>`<div class="col"><div class="lr"><span>${m[0]}</span><i>${m[k]}%</i></div><div class="track"><div class="bar" data-v="${m[k]}"></div></div></div>`).join('')});
+
+/* the question */
+const no=$('no');let dodge=0;
+function flee(e){e.preventDefault();dodge++;
+  const x=(Math.random()-.5)*Math.min(innerWidth-120,240),y=(Math.random()-.5)*160;
+  no.style.transform=`translate(${x}px,${y}px)`;
+  if(dodge>3){$('sub').textContent='جرّب تضغط أكيد'}
+}
+no.addEventListener('pointerenter',flee);no.addEventListener('click',flee);no.addEventListener('touchstart',flee,{passive:false});
+$('yes').onclick=()=>{
+  show(6);
+  let k=0;const iv=setInterval(()=>{burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.1+Math.random()*.5),52,['#ff8fa3','#f6e9ec','#e3bd6c']);if(++k>12)clearInterval(iv)},400);
+};
+</script>
+</body>
+</html>
